@@ -6,6 +6,7 @@ import axios from 'axios';
 import type { SummaryResult } from './types';
 import FileUpload from '../components/FileUpload';
 import SummaryDisplay from '../components/SummaryDisplay';
+
 import LoadingSpinner from '../components/LoadingSpinner';
 
 export default function Home() {
@@ -46,8 +47,9 @@ export default function Home() {
     formData.append('file', file);
 
     try {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL;
       const response = await axios.post<{ success: boolean; data: SummaryResult }>(
-        'http://localhost:5000/api/summarize',
+  `${API_URL}/api/summarize`,
         formData,
         {
           headers: {
